@@ -587,3 +587,9 @@
 - Danny: finalized and said 發布 for #59「中途解約：要提前多久通知？會被收違約金嗎？」, display date 2026-10-30.
 - Added `content/guides/zh-TW/59-early-termination-notice-and-penalty.md` (wording as approved; front matter 狀態 set to 已發佈) with an in-site link to the restoration-costs guide (`/zh-TW/guides/renting/restoration-costs-when-moving-out`, Danny's wording of the reminder line). Ran `pnpm import:guides` (35 articles). One entry in `data/guide-articles.ts` with `published: "2026-10-30"`, category renting, no cover photo (typographic cover), no English yet (English only after Danny is happy with the Chinese). Share image `public/og/guides/early-termination-notice-and-penalty.jpg` made in the same style as #53/#55.
 - Checked: lint, 26 tests, build ok; page renders at 1440/834/390 with no horizontal scroll; link to the restoration guide works.
+
+## 2026-11-09 — Guide #70 published (zh-TW)
+- Danny: new topic written and finalized in this session ("申請被拒（入居審査）之後怎麼辦？", number 70), said 發布 with display date 2026-11-06.
+- Added `content/guides/zh-TW/70-after-application-rejected.md` (wording as approved; front matter 狀態 set to 已發佈). Ran `pnpm import:guides` (36 articles). One entry in `data/guide-articles.ts` with `published: "2026-11-06"`, category renting, no cover photo (typographic cover), no English yet (English only after Danny is happy with the Chinese). Share image `public/og/guides/after-application-rejected.jpg` made in the same style as the other guides.
+- Checked: lint, 26 tests, build ok; page, Guides list and sitemap include it; no horizontal scroll at 1440/834/390. On a 390 px phone the title wraps in the middle of 「入居審査」 (default text wrapping, same behaviour as other titles; not changed).
+

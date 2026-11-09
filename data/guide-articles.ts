@@ -11,6 +11,7 @@ import type { Guide, GuideCategory, GuideLocale } from "@/lib/content/types";
  * Remaining five published on Danny's instruction, 2026-10-05 (dates continue the weekly pattern).
  * #53 and #55 published on Danny's instruction, 2026-10-23 (display dates 2026-10-16 and 2026-10-23, set by Danny); English versions added the same day.
  * #59 published on Danny's instruction, 2026-10-30 (display date 2026-10-30); Chinese only until Danny is happy with it.
+ * #70 published on Danny's instruction, 2026-11-09 (display date 2026-11-06, set by Danny); Chinese only until Danny is happy with it.
  *
  * English translations (content/guides/en/*.md, Danny 2026-10-05: "translate the guides, in sync with the Chinese"):
  * an English article appears only when its Markdown exists, and it follows the Chinese publication date.
@@ -91,6 +92,8 @@ const articles: ArticleMeta[] = [
     en: { excerpt: "The \"emergency contact\" box on a rental application must be filled in. How it differs from a joint guarantor, and what you can do if you have no friends or family in Japan.", tags: ["renting", "application", "emergency contact"] } },
   { slug: "early-termination-notice-and-penalty", published: "2026-10-30", category: "renting", serviceContext: "rent", tags: ["租屋", "解約", "違約金"],
     excerpt: "住宅通常提前 1 個月通知（解約予告）；住得不夠久就搬走，還可能要付短期解約違約金。兩件事要分開看，找房時就要確認。" },
+  { slug: "after-application-rejected", published: "2026-11-06", category: "renting", serviceContext: "rent", tags: ["租屋", "申請", "入居審查"],
+    excerpt: "申請租屋被拒，先分清是保證公司還是房東拒絕。保證公司的三個常見原因、被拒後可以怎麼做，以及房東拒絕時的辦法。" },
 ];
 
 const toGuide = (meta: ArticleMeta, locale: GuideLocale): Guide | null => {
