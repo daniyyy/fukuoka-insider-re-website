@@ -94,6 +94,8 @@ const articles: ArticleMeta[] = [
     excerpt: "住宅通常提前 1 個月通知（解約予告）；住得不夠久就搬走，還可能要付短期解約違約金。兩件事要分開看，找房時就要確認。" },
   { slug: "after-application-rejected", published: "2026-11-06", category: "renting", serviceContext: "rent", tags: ["租屋", "申請", "入居審查"],
     excerpt: "申請租屋被拒，先分清是保證公司還是房東拒絕。保證公司的三個常見原因、被拒後可以怎麼做，以及房東拒絕時的辦法。" },
+  { slug: "renters-fire-insurance", published: "2026-11-20", category: "renting", serviceContext: "rent", tags: ["租屋", "火災保險", "初期費用"],
+    excerpt: "福岡租房，火災保險是必須項目，而且要在入住前完成。這篇說明保費大約多少、三類保障各保什麼，以及兩個常見誤會。" },
 ];
 
 const toGuide = (meta: ArticleMeta, locale: GuideLocale): Guide | null => {

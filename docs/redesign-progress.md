@@ -593,3 +593,8 @@
 - Added `content/guides/zh-TW/70-after-application-rejected.md` (wording as approved; front matter 狀態 set to 已發佈). Ran `pnpm import:guides` (36 articles). One entry in `data/guide-articles.ts` with `published: "2026-11-06"`, category renting, no cover photo (typographic cover), no English yet (English only after Danny is happy with the Chinese). Share image `public/og/guides/after-application-rejected.jpg` made in the same style as the other guides.
 - Checked: lint, 26 tests, build ok; page, Guides list and sitemap include it; no horizontal scroll at 1440/834/390. On a 390 px phone the title wraps in the middle of 「入居審査」 (default text wrapping, same behaviour as other titles; not changed).
 
+
+## 2026-11-24 — Guide #60 published (zh-TW)
+- Danny: finalized and said 發布 for #60「租房一定要加火災保險（家財保險）嗎？它到底保什麼？」, display date 2026-11-20.
+- Added `content/guides/zh-TW/60-renters-fire-insurance.md` (wording as approved; front matter 狀態 set to 已發佈) with an in-site link to the initial-costs guide (`/zh-TW/guides/renting/rental-initial-costs-reikin-shikikin`). Ran `pnpm import:guides` (37 articles). One entry in `data/guide-articles.ts` with `published: "2026-11-20"`, category renting, no cover photo, no English yet. Share image `public/og/guides/renters-fire-insurance.jpg` in the same style as the other guides.
+- Content notes: premium range (small units 15,000–20,000 JPY per 2 years; usually under 30,000) is Danny's own data. No insurer names. Coverage descriptions kept general.
