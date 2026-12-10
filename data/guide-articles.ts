@@ -91,11 +91,14 @@ const articles: ArticleMeta[] = [
     excerpt: "租屋申請表上的「緊急聯絡人」一定要填。它和連帶保證人有什麼不同，沒有日本親友時可以怎樣準備。",
     en: { excerpt: "The \"emergency contact\" box on a rental application must be filled in. How it differs from a joint guarantor, and what you can do if you have no friends or family in Japan.", tags: ["renting", "application", "emergency contact"] } },
   { slug: "early-termination-notice-and-penalty", published: "2026-10-30", category: "renting", serviceContext: "rent", tags: ["租屋", "解約", "違約金"],
-    excerpt: "住宅通常提前 1 個月通知（解約予告）；住得不夠久就搬走，還可能要付短期解約違約金。兩件事要分開看，找房時就要確認。" },
+    excerpt: "住宅通常提前 1 個月通知（解約予告）；住得不夠久就搬走，還可能要付短期解約違約金。兩件事要分開看，找房時就要確認。",
+    en: { excerpt: "For a home you usually give 1 month's notice (kaiyaku yokoku), and if you leave too soon there may also be an early termination penalty. Keep the two apart, and check both while you are still looking.", tags: ["renting", "ending a lease", "penalty"] } },
   { slug: "after-application-rejected", published: "2026-11-06", category: "renting", serviceContext: "rent", tags: ["租屋", "申請", "入居審查"],
-    excerpt: "申請租屋被拒，先分清是保證公司還是房東拒絕。保證公司的三個常見原因、被拒後可以怎麼做，以及房東拒絕時的辦法。" },
+    excerpt: "申請租屋被拒，先分清是保證公司還是房東拒絕。保證公司的三個常見原因、被拒後可以怎麼做，以及房東拒絕時的辦法。",
+    en: { excerpt: "If your rental application is rejected, first work out whether the guarantee company or the landlord said no. Three common reasons guarantee companies refuse, what to do next, and options when the landlord says no.", tags: ["renting", "application", "tenant screening"] } },
   { slug: "renters-fire-insurance", published: "2026-11-20", category: "renting", serviceContext: "rent", tags: ["租屋", "火災保險", "初期費用"],
-    excerpt: "福岡租房，火災保險是必須項目，而且要在入住前完成。這篇說明保費大約多少、三類保障各保什麼，以及兩個常見誤會。" },
+    excerpt: "福岡租房，火災保險是必須項目，而且要在入住前完成。這篇說明保費大約多少、三類保障各保什麼，以及兩個常見誤會。",
+    en: { excerpt: "When renting in Fukuoka, fire insurance is required and must be in place before you move in. Roughly what it costs, what its three kinds of cover protect, and two common misunderstandings.", tags: ["renting", "fire insurance", "initial costs"] } },
 ];
 
 const toGuide = (meta: ArticleMeta, locale: GuideLocale): Guide | null => {

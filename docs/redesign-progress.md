@@ -616,3 +616,8 @@
 - Checked: lint, 26 tests, build; local worker preview: `/` → 301 to /zh-TW; /zh-TW head has canonical /zh-TW and hreflang zh-TW/ja/en/x-default.
 - After deploy: in Search Console, open 網頁 → 「這是重複網頁；使用者未選取標準網頁」 → 驗證修正後的項目; optionally 網址審查 /zh-TW → 要求建立索引. Expect days to a few weeks.
 - Other findings for later (no change made): Hong Kong average position 28.3 (2 clicks); EN balcony guide 273 impressions, position 5.9, 0 clicks (query "balcony safety standards japan", mostly US/DE — Danny: leave it for now); 14 pages "discovered, not indexed" (incl. /en/contact, /ja/contact, /en/services/buy-sell, several new guides) — normal for a new site.
+
+## 2026-12-10 — English versions of #59, #60, #70 (branch `claude/en-59-60-70`, waiting for Danny's OK to deploy)
+- Danny approved translating #59, #60, #70. Added `content/guides/en/59-early-termination-notice-and-penalty.md`, `60-renters-fire-insurance.md`, `70-after-application-rejected.md` (same structure as the Chinese; in-site links point to the English restoration and initial-costs guides). `en` listing text and tags added in `data/guide-articles.ts`. `pnpm import:guides` (40 articles).
+- Checked: lint, 26 tests, build; all three pages 200 with en + zh-TW hreflang, in the sitemap; no horizontal scroll at 1440/834/390.
+- Danny asked about Hong Kong wording (租樓／睇樓／按金) without putting it in visible titles (Taiwanese readers may dislike unfamiliar wording). Answer given: hidden keywords are ignored or penalised by Google; options are a short labelled glossary line in an article, or leave it. Waiting for his decision.

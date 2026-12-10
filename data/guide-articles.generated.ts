@@ -4477,5 +4477,443 @@ export const importedArticles: Record<string, ImportedArticle> = {
         "text": "If you are looking for a flat in Fukuoka but cannot find a suitable emergency contact, or have questions about the application documents, feel free to get in touch with me any time. I hope my first-hand local information can help you get through the application smoothly."
       }
     ]
+  },
+  "en/early-termination-notice-and-penalty": {
+    "number": 59,
+    "sourceStatus": "已發佈",
+    "title": "Ending a lease early: how much notice do you need to give, and will you pay a penalty?",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "When renting a flat, everyone looks at the rent, the layout and the location. Few people stop to think before signing: \"What happens if I have to move out before two years are up?\""
+      },
+      {
+        "type": "paragraph",
+        "text": "The answer: for a home, you usually have to give 1 month's notice. And if you have not lived there long enough, you may also have to pay an \"early termination penalty\"."
+      },
+      {
+        "type": "paragraph",
+        "text": "These are two separate things, and they are easily mixed up. Today let's take them apart one by one."
+      },
+      {
+        "type": "heading",
+        "id": "section-1",
+        "text": "1. Notice of termination: how far ahead do you need to tell them?",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "Telling the landlord in advance that you are moving out is called \"notice of termination\" (kaiyaku yokoku, 解約予告). It is really a **notice period**."
+      },
+      {
+        "type": "paragraph",
+        "text": "For homes it is usually **1 month**; only rarely is it 2 months or longer."
+      },
+      {
+        "type": "paragraph",
+        "text": "For example: you give notice on 1 June, and the notice period is 1 month, so you can move out on 1 July."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you really need to move out on 1 June straight away, you can, but you still have to pay the rent from 1 June to 1 July."
+      },
+      {
+        "type": "paragraph",
+        "text": "※ Note: how the rent for the month you move out is calculated differs between management companies. It is usually charged by the day (hiwari, 日割り), but some charge the whole month."
+      },
+      {
+        "type": "paragraph",
+        "text": "※ Reminder: the cleaning fee and restoring the flat when you move out are a separate matter. See this article → \"[Restoration on moving out: how much will you really pay for nail holes and smoking?](/en/guides/renting/restoration-costs-when-moving-out)\""
+      },
+      {
+        "type": "heading",
+        "id": "section-2",
+        "text": "2. Early termination penalty: an extra payment if you leave too soon",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "The early termination penalty is an extra sum you pay when you **move out before you have lived there long enough**. It has nothing to do with the notice of termination; it is a separate charge."
+      },
+      {
+        "type": "paragraph",
+        "text": "In Fukuoka, it is commonly written in one of two ways:"
+      },
+      {
+        "type": "paragraph",
+        "text": "① **\"1年未満1か月\" (under 1 year, 1 month)**: if you end the contract less than 1 year after it starts, you pay 1 month's rent."
+      },
+      {
+        "type": "paragraph",
+        "text": "② **\"1年未満2か月、1年以上2年未満1か月\" (under 1 year, 2 months; 1 to 2 years, 1 month)**: if you end the contract less than 1 year after it starts, you pay 2 months' rent; if you end it after 1 year but before 2 years, you pay 1 month's rent."
+      },
+      {
+        "type": "paragraph",
+        "text": "※ Reminder: the time is counted from the **contract start date**, not from the day you actually move in. How the penalty is calculated also varies a little between management companies."
+      },
+      {
+        "type": "paragraph",
+        "text": "Most rental contracts in Fukuoka run for 2 years, and after renewal the early termination penalty does not start again. So once you have lived there past the periods above, there is nothing to worry about."
+      },
+      {
+        "type": "paragraph",
+        "text": "These two charges are separate. For example, 8 months after the contract starts, you give notice on 1 June and move out on 1 July. You pay two things: the rent for the notice period (1 June to 1 July), plus the early termination penalty."
+      },
+      {
+        "type": "heading",
+        "id": "section-3",
+        "text": "3. Why check this while you are still looking?",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "Because if you only find out after signing, it is already too late."
+      },
+      {
+        "type": "paragraph",
+        "text": "These terms are usually also written on the property listing sheet (boshū zumen, 募集図面). If you are not sure, I suggest asking the agent directly."
+      },
+      {
+        "type": "paragraph",
+        "text": "When looking for a flat, check these three things:"
+      },
+      {
+        "type": "paragraph",
+        "text": "① How many months' notice of termination you need to give"
+      },
+      {
+        "type": "paragraph",
+        "text": "② Whether there is an early termination penalty, and what its conditions and calculation are"
+      },
+      {
+        "type": "paragraph",
+        "text": "③ Whether the rent for the month you move out is charged by the day or for the whole month"
+      },
+      {
+        "type": "heading",
+        "id": "section-4",
+        "text": "💡 Local insight: check these two points while you are looking",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "Many people compare only the rent and the location when viewing flats, and never think about \"how much will I have to pay if I move out\"."
+      },
+      {
+        "type": "paragraph",
+        "text": "Please add these suggestions to your checklist for choosing a flat:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Decide how long you expect to stay:** if there is a chance you will move out within a year, read the early termination penalty terms especially carefully.",
+          "**Ask about the two things separately:** first ask how many months' notice is needed, then ask whether there is an early termination penalty, and do not mix them up.",
+          "**Ask the agent if anything is unclear:** every management company does things differently, so ask before you sign."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If you are looking for a flat in Fukuoka, or have questions about the terms of a rental contract, feel free to get in touch with me any time. I hope my first-hand local information helps you see these details clearly before you sign."
+      }
+    ]
+  },
+  "en/renters-fire-insurance": {
+    "number": 60,
+    "sourceStatus": "已發佈",
+    "title": "Do you have to take out fire insurance (contents insurance) when renting? What does it actually cover?",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "When renting in Fukuoka, many people see an item called \"fire insurance\" (kasai hoken, 火災保険) in the breakdown of initial costs, and their first reaction is: \"Isn't that something the landlord should buy?\" Or: \"I don't have anything valuable, so why do I need it?\""
+      },
+      {
+        "type": "paragraph",
+        "text": "But when renting in Fukuoka, this is not optional."
+      },
+      {
+        "type": "paragraph",
+        "text": "The answer: fire insurance is required, and every management company will ask you to take it out. Today let's unpack what it is, what it covers, and when it needs to be done."
+      },
+      {
+        "type": "heading",
+        "id": "section-1",
+        "text": "1. It is required, and must be done before you move in",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "When renting in Fukuoka, every management company will ask you to take out fire insurance (kasai hoken, 火災保険; also called contents insurance, kazai hoken, 家財保険), and some will only accept a specific insurer they name."
+      },
+      {
+        "type": "paragraph",
+        "text": "The insurance period is usually 2 years, the same as the rental contract, and each time you renew for another 2 years, you renew the insurance too."
+      },
+      {
+        "type": "paragraph",
+        "text": "The premium is usually paid before you move in, most often together with the initial costs, although some management companies bill it separately."
+      },
+      {
+        "type": "paragraph",
+        "text": "As for the premium: in Fukuoka, for smaller layouts such as 1K to 1LDK, it is mostly around 15,000 to 20,000 yen (for 2 years). Larger layouts cost a little more, but it is usually no more than 30,000 yen (for 2 years), unless you need to raise the cover for your belongings."
+      },
+      {
+        "type": "paragraph",
+        "text": "※ Note: in Fukuoka, almost every management company requires the insurance to be in place (with the premium paid) before you move in. Many management companies check that you have taken it out before handing over the keys, and if it is not done, it can even hold up getting your keys."
+      },
+      {
+        "type": "paragraph",
+        "text": "※ Reminder: for the other items in the initial costs, see this article → \"[Initial costs broken down: what exactly are key money and deposits?](/en/guides/renting/rental-initial-costs-reikin-shikikin)\""
+      },
+      {
+        "type": "heading",
+        "id": "section-2",
+        "text": "2. Misunderstanding 1: \"Isn't this something the landlord should buy?\"",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "This is the question clients ask most often."
+      },
+      {
+        "type": "paragraph",
+        "text": "In fact, the great majority of landlords do have fire insurance, but it is not the same as the tenant's. The landlord's policy covers the building itself; the tenant's covers your own belongings and the compensation you may have to pay."
+      },
+      {
+        "type": "paragraph",
+        "text": "So the landlord having insurance does not mean you can do without."
+      },
+      {
+        "type": "heading",
+        "id": "section-3",
+        "text": "3. What does the insurance actually cover?",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "Fire insurance has three main kinds of cover:"
+      },
+      {
+        "type": "paragraph",
+        "text": "① **Tenant's liability to the landlord (shakuyanin baishō sekinin, 借家人賠償責任) — if you damage the flat**: a rented flat has to be returned to the landlord in its original condition when you move out. If the flat is damaged through your fault, for example by a fire, a leak, or a burst pipe that ruins the walls and floor, this part covers the repair costs you have to pay the landlord."
+      },
+      {
+        "type": "paragraph",
+        "text": "② **Contents (kazai, 家財) — your own belongings**: you can be compensated when your own furniture, appliances, clothes and so on are damaged in an accident such as a fire, a typhoon, a leak or a theft."
+      },
+      {
+        "type": "paragraph",
+        "text": "③ **Personal liability (kojin baishō sekinin, 個人賠償責任) — if you damage someone else's property, for example by leaking into the flat below**: this covers you when you accidentally cause someone else a loss and have to pay compensation. In an apartment building, the most common case is water leaking into the flat downstairs. It is not limited to your home either: for example, if you hit and injure someone while riding a bicycle, that may also be included."
+      },
+      {
+        "type": "heading",
+        "id": "section-4",
+        "text": "4. Misunderstanding 2: \"I don't have anything valuable, so I don't need it, right?\"",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "Many people think fire insurance only covers belongings, so they feel that without anything valuable, they do not need it."
+      },
+      {
+        "type": "paragraph",
+        "text": "In fact, fire insurance does not only cover belongings; it can also protect you when many kinds of accident happen. For example:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "The hose of your washing machine is not connected properly, it leaks, and the water seeps into the flat below",
+          "During a typhoon, something blown by the wind breaks one of your windows"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Both of these may be within the cover."
+      },
+      {
+        "type": "paragraph",
+        "text": "※ Reminder: the cover offered differs slightly between insurers. The policy itself is what counts."
+      },
+      {
+        "type": "heading",
+        "id": "section-5",
+        "text": "💡 Local insight: fire insurance — ask about these things when you sign",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "Fire insurance is required, so the question is not whether to buy it, but how to buy it without problems."
+      },
+      {
+        "type": "paragraph",
+        "text": "Please add these suggestions to your checklist before signing:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Ask whether you can choose the insurer yourself:** some management companies name one, others let you choose.",
+          "**Ask when the premium is paid:** together with the initial costs, or billed separately.",
+          "**Do not leave it to the last minute:** it has to be in place before you move in, or it may hold up getting your keys.",
+          "**Look at the cover, not just the premium:** check that it includes tenant's liability, contents and personal liability."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If you are looking for a flat in Fukuoka, or have questions about fire insurance or initial costs, feel free to get in touch with me any time. I hope my first-hand local information helps you get these details ready before you move in."
+      }
+    ]
+  },
+  "en/after-application-rejected": {
+    "number": 70,
+    "sourceStatus": "已發佈",
+    "title": "Rental application rejected (nyūkyo shinsa): what now?",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "After applying (mōshikomi, 申込) for a flat, the most nerve-racking part is waiting for the result. If the answer is \"not approved\", many people give up straight away, or start wondering what is wrong with them."
+      },
+      {
+        "type": "paragraph",
+        "text": "But being rejected is not necessarily a dead end."
+      },
+      {
+        "type": "paragraph",
+        "text": "The answer: first work out whether it was the guarantee company or the landlord who said no, because the way to deal with each is completely different. Today let's unpack what you can do after the tenant screening (nyūkyo shinsa, 入居審査) turns you down."
+      },
+      {
+        "type": "heading",
+        "id": "section-1",
+        "text": "1. First, work out who rejected you",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "The result of the tenant screening can come from two places:"
+      },
+      {
+        "type": "paragraph",
+        "text": "① **The guarantee company (hoshō gaisha, 保証会社)**"
+      },
+      {
+        "type": "paragraph",
+        "text": "② **The landlord**"
+      },
+      {
+        "type": "paragraph",
+        "text": "The guarantee company looks at your circumstances, so the reason can usually be found. The landlord's decision is mostly a matter of personal preference, and it is handled differently."
+      },
+      {
+        "type": "heading",
+        "id": "section-2",
+        "text": "2. Rejected by the guarantee company: three common reasons",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "The good news first: if this is your first time in Japan and you have no record of late payments (tainōreki, 滞納歴), your credit itself is usually not the problem."
+      },
+      {
+        "type": "paragraph",
+        "text": "A rejection is more likely to come from one of these three reasons:"
+      },
+      {
+        "type": "paragraph",
+        "text": "① **Missing documents**: for example, no residence card (zairyū card, 在留カード) or COE (Certificate of Eligibility, 在留資格認定証明書)."
+      },
+      {
+        "type": "paragraph",
+        "text": "② **The rent is too high for your income**: as a rule of thumb, if the monthly rent is more than 40% of your monthly salary, the screening becomes harder, unless you can provide other proof of funds, such as savings."
+      },
+      {
+        "type": "paragraph",
+        "text": "③ **Your period of stay is too short**: for example, your student visa has only 3 months left, and you do not yet have a job offer letter, a letter of admission, or proof that your visa is being renewed."
+      },
+      {
+        "type": "paragraph",
+        "text": "※ Reminder: if the guarantee company asks you to send more documents, it usually means you still have a chance. If there was no possibility of approval from the start, the guarantee company would simply reject you rather than ask for more."
+      },
+      {
+        "type": "paragraph",
+        "text": "**After a rejection, here is what you can do:**"
+      },
+      {
+        "type": "paragraph",
+        "text": "First, ask the agent whether they know the reason. But the great majority of formal rejections do not give a reason; most just say \"sōgōteki na riyū\" (総合的な理由, an overall judgement)."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you really have been formally rejected, you can ask the agent: does the management company have **another approved guarantee company** that could screen you again? If it does, try again with that one; if not, you will have to give up on this flat."
+      },
+      {
+        "type": "heading",
+        "id": "section-3",
+        "text": "3. Rejected by the landlord: don't overthink it",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "When the landlord says no, it really is down to the landlord's personal preference. The reason is sometimes hard to pin down, so I suggest not overthinking it."
+      },
+      {
+        "type": "paragraph",
+        "text": "Many clients wonder whether it is because they are a foreigner. If it is the landlord who said no, that is indeed one of the common reasons."
+      },
+      {
+        "type": "paragraph",
+        "text": "But that does not mean there is nothing you can do. You can ask the agent to go back to the landlord, for example offering to pay a larger deposit or key money, or a higher rent, and sometimes the landlord will accept."
+      },
+      {
+        "type": "paragraph",
+        "text": "For example: a tenant wanted to bring a small dog, and the landlord at first said no. The tenant then paid an extra month of key money and an extra month of deposit, and the landlord agreed."
+      },
+      {
+        "type": "paragraph",
+        "text": "Key money (reikin, 礼金) is a thank-you payment to the landlord in the first place. Adding key money or raising the rent are the more effective approaches."
+      },
+      {
+        "type": "heading",
+        "id": "section-4",
+        "text": "4. Commercial properties (such as shops) are more complicated",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "For commercial properties such as shops, rejections are more complicated."
+      },
+      {
+        "type": "paragraph",
+        "text": "One of my clients had their application for a shop rejected. In the end they persuaded the landlord by writing a letter of petition (tangansho, 嘆願書), explaining their business in detail, and promising to respect Japanese rules and culture."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is a rare example, and it does not work every time."
+      },
+      {
+        "type": "heading",
+        "id": "section-5",
+        "text": "💡 Local insight: after a rejection, there is often still a way forward",
+        "level": 2
+      },
+      {
+        "type": "paragraph",
+        "text": "Helping Hong Kong and Taiwanese clients find flats on the front line, what I see is that in many cases the application goes through after the missing documents are sent."
+      },
+      {
+        "type": "paragraph",
+        "text": "Please add these suggestions to your preparation list:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Have your documents ready before you apply:** your residence card or COE, and proof of income or funds, all submitted together.",
+          "**Do not let the rent run too far above your income:** if the rent is on the high side, prepare other proof of funds, such as savings, in advance.",
+          "**Keep an eye on your period of stay:** if it is short, also attach a job offer letter, a letter of admission, or proof that your visa is being renewed.",
+          "**Do not leave the application to the last minute:** sending more documents or a second screening after a rejection takes time, and going from application to move-in already takes 3 to 4 weeks."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If you are looking for a flat in Fukuoka, or have just had an application rejected, feel free to get in touch with me any time. I hope my first-hand local information helps you find the next way forward."
+      }
+    ]
   }
 };
