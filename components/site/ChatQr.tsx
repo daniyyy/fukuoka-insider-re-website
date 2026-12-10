@@ -8,9 +8,9 @@ import { trackEvent } from "@/lib/analytics/events";
 import type { ChatChannel } from "@/lib/contact/chat-channels";
 
 const copy: Record<Locale, { scan: string; enlarge: string; open: (name: string) => string; close: string }> = {
-  "zh-TW": { scan: "用手機掃描，加我們為好友", enlarge: "點擊放大", open: (name) => `在這部電腦開啟 ${name}`, close: "關閉" },
-  ja: { scan: "スマホで読み取って、友だち追加してください", enlarge: "クリックで拡大", open: (name) => `このパソコンで${name}を開く`, close: "閉じる" },
-  en: { scan: "Scan with your phone to add us", enlarge: "Click to enlarge", open: (name) => `Open ${name} on this computer`, close: "Close" },
+  "zh-TW": { scan: "用手機掃描", enlarge: "點擊放大", open: (name) => `在這部電腦開啟 ${name}`, close: "關閉" },
+  ja: { scan: "スマホで読み取ってください", enlarge: "クリックで拡大", open: (name) => `このパソコンで${name}を開く`, close: "閉じる" },
+  en: { scan: "Scan with your phone", enlarge: "Click to enlarge", open: (name) => `Open ${name} on this computer`, close: "Close" },
 };
 
 type Props = {
