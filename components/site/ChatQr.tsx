@@ -56,7 +56,7 @@ export function ChatQr({ svg, channel, name, href, locale, source, tone = "dark"
           </button>
           <p className="fi-qr-dialog__name">{name}</p>
           <span className="fi-qr fi-qr-dialog__code" role="img" aria-label={`${name} QR`} dangerouslySetInnerHTML={{ __html: svg }} />
-          <AnalyticsLink className="fi-text-link fi-qr-dialog__open" href={href} target="_blank" rel="noreferrer" event={{ name: "contact_channel_click", locale, source, channel }}>
+          <AnalyticsLink className="fi-button fi-button--outline fi-button--small fi-qr-dialog__open" href={href} target="_blank" rel="noreferrer" event={{ name: "contact_channel_click", locale, source, channel }}>
             {t.open(name)}
           </AnalyticsLink>
         </div>
