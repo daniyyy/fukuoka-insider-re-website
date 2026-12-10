@@ -610,14 +610,17 @@
 - Danny: on computers, clicking a QR opens a larger one. `components/site/ChatQr.tsx` (native <dialog>: Esc, close button or clicking outside closes it; includes a link to open LINE/WhatsApp on the computer). QR tiles say 點擊放大.
 - Danny's local folder: files copied over (no shell on the computer this time, so they are not committed there yet; commit them there next time).
 
-## 2026-12-10 — /zh-TW not indexed: home redirect and x-default (branch `claude/zh-tw-canonical`, waiting for Danny's OK to deploy)
+## 2026-12-10 — /zh-TW not indexed: home redirect and x-default (live 2026-12-10, main f892e3a)
 - Search Console (read with Danny, 10/16–12/7): 42 clicks, 1,420 impressions, CTR 3%, average position 15.3; 73 pages indexed, 21 not. /zh-TW was listed as "duplicate, Google chose a different canonical" while "/" had its own impressions (33). Cause: `/` redirected to `/zh-TW` with a temporary 302, so Google kept "/" as the indexed address.
 - Fix: `/` now redirects with 301 (`worker/index.ts`; `app/page.tsx` uses `permanentRedirect` for local dev). Fixed pages (home, services, about, contact, tools, legal) add hreflang `x-default` → zh-TW version (`lib/seo/fixed-page.ts`). Guides and FAQ unchanged. No visible change on any page.
 - Checked: lint, 26 tests, build; local worker preview: `/` → 301 to /zh-TW; /zh-TW head has canonical /zh-TW and hreflang zh-TW/ja/en/x-default.
 - After deploy: in Search Console, open 網頁 → 「這是重複網頁；使用者未選取標準網頁」 → 驗證修正後的項目; optionally 網址審查 /zh-TW → 要求建立索引. Expect days to a few weeks.
 - Other findings for later (no change made): Hong Kong average position 28.3 (2 clicks); EN balcony guide 273 impressions, position 5.9, 0 clicks (query "balcony safety standards japan", mostly US/DE — Danny: leave it for now); 14 pages "discovered, not indexed" (incl. /en/contact, /ja/contact, /en/services/buy-sell, several new guides) — normal for a new site.
 
-## 2026-12-10 — English versions of #59, #60, #70 (branch `claude/en-59-60-70`, waiting for Danny's OK to deploy)
+## 2026-12-10 — English versions of #59, #60, #70 (live 2026-12-10)
 - Danny approved translating #59, #60, #70. Added `content/guides/en/59-early-termination-notice-and-penalty.md`, `60-renters-fire-insurance.md`, `70-after-application-rejected.md` (same structure as the Chinese; in-site links point to the English restoration and initial-costs guides). `en` listing text and tags added in `data/guide-articles.ts`. `pnpm import:guides` (40 articles).
 - Checked: lint, 26 tests, build; all three pages 200 with en + zh-TW hreflang, in the sitemap; no horizontal scroll at 1440/834/390.
-- Danny asked about Hong Kong wording (租樓／睇樓／按金) without putting it in visible titles (Taiwanese readers may dislike unfamiliar wording). Answer given: hidden keywords are ignored or penalised by Google; options are a short labelled glossary line in an article, or leave it. Waiting for his decision.
+- Danny asked about Hong Kong wording (租樓／睇樓／按金) without putting it in visible titles (Taiwanese readers may dislike unfamiliar wording). Answer given: hidden keywords are ignored or penalised by Google; options are a short labelled glossary line in an article, or leave it. Danny chose to leave it for now (option B); revisit after the English versions and new guides have been live a while.
+- Danny approved; merged into main.
+- Search Console: Danny started 驗證修正後的項目 for the duplicate-page issue and requested indexing of /zh-TW (2026-12-10). Check again in 2–3 weeks.
+- Next suggested: resume one guide a week (suggested #58 更新料, #54 申請文件, #6 七大區); check Search Console 檢索統計資料 for server errors (Workers Free CPU limit).
