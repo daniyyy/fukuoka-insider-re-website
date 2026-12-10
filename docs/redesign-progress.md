@@ -607,3 +607,4 @@
 - Analytics: contact_channel_click source "chat-bar"; google_form_outbound allowed from the band.
 - Lint, 26 tests, build ok; checked zh-TW/ja/en at 390/834/1440, no horizontal scroll.
 - The LINE link Danny sent (lin.ee/XkCioQD) is the same account as the one on the site (lin.ee/vyx5daI); no change.
+- Danny: on computers, clicking a QR opens a larger one. `components/site/ChatQr.tsx` (native <dialog>: Esc, close button or clicking outside closes it; includes a link to open LINE/WhatsApp on the computer). QR tiles say 點擊放大.

@@ -21,12 +21,6 @@ const labels: Record<Locale, Record<ChatChannel, string>> = {
 
 export const chatNames: Record<ChatChannel, string> = { line: "LINE", whatsapp: "WhatsApp" };
 
-export const scanHint: Record<Locale, string> = {
-  "zh-TW": "用手機掃描",
-  ja: "スマホで読み取り",
-  en: "Scan with your phone",
-};
-
 /** Channels in reading order for this language; `main` is false for a channel shown only as a secondary link. */
 export function chatChannels(locale: Locale) {
   return order[locale].map((channel) => ({

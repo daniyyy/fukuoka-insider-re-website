@@ -1,8 +1,9 @@
 import { AnalyticsLink } from "@/components/analytics/AnalyticsLink";
 import { ArrowIcon } from "@/components/site/Icons";
-import { QrCode } from "@/components/site/QrCode";
+import { ChatQr } from "@/components/site/ChatQr";
+import { qrSvg } from "@/components/site/QrCode";
 import { siteConfig, type Locale } from "@/config/site";
-import { chatChannels, scanHint } from "@/lib/contact/chat-channels";
+import { chatChannels } from "@/lib/contact/chat-channels";
 
 const labels: Record<Locale, { form: string; call: string }> = {
   "zh-TW": { form: "填寫諮詢表", call: "致電" },
@@ -15,7 +16,7 @@ type Source = "homepage-final" | "service-page" | "about-page" | "help-page" | "
 /**
  * The closing conversion band shared by every page (Danny, 2026-12-10): LINE and WhatsApp first.
  * Phones and tablets get buttons that open the chat app; computers get QR codes to scan with a phone
- * (the code is also a link, for visitors who use LINE or WhatsApp on the computer). The form and phone follow.
+ * (a click shows a larger code, with a link for visitors who use LINE or WhatsApp on the computer). The form and phone follow.
  */
 export async function ConsultBand({ locale, title, body, source, id = "consultation" }: { locale: Locale; title: string; body: string; source: Source; id?: string }) {
   const t = labels[locale];
@@ -42,11 +43,7 @@ export async function ConsultBand({ locale, title, body, source, id = "consultat
           </div>
           <div className="fi-consult__qrs">
             {await Promise.all(main.map(async (chat) => (
-              <AnalyticsLink className="fi-chat-qr fi-chat-qr--dark" href={chat.href} target="_blank" rel="noreferrer" key={chat.channel} event={{ name: "contact_channel_click", locale, source, channel: chat.channel }}>
-                <QrCode value={chat.href} label={`${chat.name} QR`} />
-                <span className="fi-chat-qr__name">{chat.name}</span>
-                <span className="fi-chat-qr__hint">{scanHint[locale]}</span>
-              </AnalyticsLink>
+              <ChatQr key={chat.channel} svg={await qrSvg(chat.href)} channel={chat.channel} name={chat.name} href={chat.href} locale={locale} source={source} />
             )))}
           </div>
           <div className="fi-consult__more">

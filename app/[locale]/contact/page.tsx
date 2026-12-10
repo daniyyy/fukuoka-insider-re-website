@@ -6,7 +6,8 @@ import { AnalyticsLink } from "@/components/analytics/AnalyticsLink";
 import { ContactEntryTracker } from "@/components/analytics/ContactEntryTracker";
 import { ArrowIcon, ExternalIcon } from "@/components/site/Icons";
 import { PageHero } from "@/components/site/PageHero";
-import { QrCode } from "@/components/site/QrCode";
+import { ChatQr } from "@/components/site/ChatQr";
+import { qrSvg } from "@/components/site/QrCode";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { asset, isLocale, siteConfig } from "@/config/site";
@@ -56,13 +57,9 @@ export default async function ContactPage({ params }: PageProps) {
                   ))}
                 </div>
                 <div className="fi-route__qrs">
-                  {chats.map((chat) => (
-                    <AnalyticsLink className="fi-chat-qr fi-chat-qr--dark" href={chat.href} target="_blank" rel="noreferrer" key={chat.channel} event={{ name: "contact_channel_click", locale, source: "contact-page", channel: chat.channel }}>
-                      <QrCode value={chat.href} label={`${chat.name} QR`} />
-                      <span className="fi-chat-qr__name">{chat.name}</span>
-                      <span className="fi-chat-qr__hint">{t.scan}</span>
-                    </AnalyticsLink>
-                  ))}
+                  {await Promise.all(chats.map(async (chat) => (
+                    <ChatQr key={chat.channel} svg={await qrSvg(chat.href)} channel={chat.channel} name={chat.name} href={chat.href} locale={locale} source="contact-page" />
+                  )))}
                 </div>
               </article>
 
