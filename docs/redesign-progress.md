@@ -609,3 +609,10 @@
 - The LINE link Danny sent (lin.ee/XkCioQD) is the same account as the one on the site (lin.ee/vyx5daI); no change.
 - Danny: on computers, clicking a QR opens a larger one. `components/site/ChatQr.tsx` (native <dialog>: Esc, close button or clicking outside closes it; includes a link to open LINE/WhatsApp on the computer). QR tiles say 點擊放大.
 - Danny's local folder: files copied over (no shell on the computer this time, so they are not committed there yet; commit them there next time).
+
+## 2026-12-10 — /zh-TW not indexed: home redirect and x-default (branch `claude/zh-tw-canonical`, waiting for Danny's OK to deploy)
+- Search Console (read with Danny, 10/16–12/7): 42 clicks, 1,420 impressions, CTR 3%, average position 15.3; 73 pages indexed, 21 not. /zh-TW was listed as "duplicate, Google chose a different canonical" while "/" had its own impressions (33). Cause: `/` redirected to `/zh-TW` with a temporary 302, so Google kept "/" as the indexed address.
+- Fix: `/` now redirects with 301 (`worker/index.ts`; `app/page.tsx` uses `permanentRedirect` for local dev). Fixed pages (home, services, about, contact, tools, legal) add hreflang `x-default` → zh-TW version (`lib/seo/fixed-page.ts`). Guides and FAQ unchanged. No visible change on any page.
+- Checked: lint, 26 tests, build; local worker preview: `/` → 301 to /zh-TW; /zh-TW head has canonical /zh-TW and hreflang zh-TW/ja/en/x-default.
+- After deploy: in Search Console, open 網頁 → 「這是重複網頁；使用者未選取標準網頁」 → 驗證修正後的項目; optionally 網址審查 /zh-TW → 要求建立索引. Expect days to a few weeks.
+- Other findings for later (no change made): Hong Kong average position 28.3 (2 clicks); EN balcony guide 273 impressions, position 5.9, 0 clicks (query "balcony safety standards japan", mostly US/DE — Danny: leave it for now); 14 pages "discovered, not indexed" (incl. /en/contact, /ja/contact, /en/services/buy-sell, several new guides) — normal for a new site.

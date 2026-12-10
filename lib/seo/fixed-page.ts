@@ -16,7 +16,8 @@ export function fixedPageMetadata(locale: Locale, route: string, title: string, 
     // Long titles drop the brand suffix so search results can show the whole title.
     title: title.length > 45 ? title : `${title} | Fukuoka Insider`,
     description,
-    alternates: { canonical, languages: Object.fromEntries(siteConfig.locales.map((language) => [language, absoluteSiteUrl(path(language))])) },
+    // x-default: the version for visitors whose language is not offered; zh-TW is the main language.
+    alternates: { canonical, languages: { ...Object.fromEntries(siteConfig.locales.map((language) => [language, absoluteSiteUrl(path(language))])), "x-default": absoluteSiteUrl(path("zh-TW")) } },
     openGraph: { title, description, url: canonical, siteName: siteConfig.name, type: "website", images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image.url] },
     ...(draftLegal ? { robots: { index: false, follow: false } } : {}),

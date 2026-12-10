@@ -80,7 +80,9 @@ const worker = {
       return Response.redirect(target.toString(), 301);
     }
 
-    if (url.pathname === "/") return Response.redirect(new URL("/zh-TW", url).toString(), 302);
+    // Permanent (301), not temporary: with a 302 Google kept "/" as the indexed address and treated /zh-TW, the real
+    // Chinese home page, as a duplicate (Search Console 2026-12-10). A 301 tells it /zh-TW is the address to keep.
+    if (url.pathname === "/") return Response.redirect(new URL("/zh-TW", url).toString(), 301);
 
     if (url.pathname === "/api/event") return recordEvent(request, env);
     if (url.pathname === "/stats") return statsPage(request, env);

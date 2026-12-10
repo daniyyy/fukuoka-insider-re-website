@@ -1,5 +1,6 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
 export default function Home() {
-  redirect("/zh-TW");
+  // Same as worker/index.ts: "/" moves permanently to the Chinese home page.
+  permanentRedirect("/zh-TW");
 }
