@@ -598,3 +598,12 @@
 - Danny: finalized and said 發布 for #60「租房一定要加火災保險（家財保險）嗎？它到底保什麼？」, display date 2026-11-20.
 - Added `content/guides/zh-TW/60-renters-fire-insurance.md` (wording as approved; front matter 狀態 set to 已發佈) with an in-site link to the initial-costs guide (`/zh-TW/guides/renting/rental-initial-costs-reikin-shikikin`). Ran `pnpm import:guides` (37 articles). One entry in `data/guide-articles.ts` with `published: "2026-11-20"`, category renting, no cover photo, no English yet. Share image `public/og/guides/renters-fire-insurance.jpg` in the same style as the other guides.
 - Content notes: premium range (small units 15,000–20,000 JPY per 2 years; usually under 30,000) is Danny's own data. No insurer names. Coverage descriptions kept general.
+
+## 2026-12-10 — LINE / WhatsApp first (branch `claude/line-whatsapp-first`, waiting for Danny's OK to deploy)
+- Danny wants visitors to add LINE or WhatsApp first; desktop shows QR codes, phones show buttons (his idea). Recorded in 03_DECISIONS (2026-12-10 row).
+- `lib/contact/chat-channels.ts`: order per language (zh-TW LINE→WhatsApp, en WhatsApp→LINE, ja LINE only as main).
+- ConsultBand (every page): chat buttons on phone/tablet, QR codes ≥1100px; form + phone as secondary. Contact page: LINE・WhatsApp card first (QR on desktop), form second. Service hero: chat buttons. Mobile menu: chat buttons first.
+- New `components/site/ChatBar.tsx`: slim bottom bar on phone/tablet after scrolling, hidden at the top and where the page already shows the buttons; moves the language toast up when visible.
+- Analytics: contact_channel_click source "chat-bar"; google_form_outbound allowed from the band.
+- Lint, 26 tests, build ok; checked zh-TW/ja/en at 390/834/1440, no horizontal scroll.
+- The LINE link Danny sent (lin.ee/XkCioQD) is the same account as the one on the site (lin.ee/vyx5daI); no change.

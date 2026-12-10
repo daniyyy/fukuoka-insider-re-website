@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { AnalyticsLink } from "@/components/analytics/AnalyticsLink";
 import { CompanyFacts } from "@/components/site/CompanyFacts";
+import { chatChannels } from "@/lib/contact/chat-channels";
 import { ConsultBand } from "@/components/site/ConsultBand";
 import { ArrowIcon, CheckIcon } from "@/components/site/Icons";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -10,7 +11,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { GuideIndex } from "@/components/guides/GuideCard";
 import { LivingSupportSections } from "@/components/service-pages/LivingSupportSections";
 import { FaqAnswer } from "@/components/help/FaqAnswer";
-import { asset, hasFaq, hasGuides, siteConfig, type Locale } from "@/config/site";
+import { asset, hasFaq, hasGuides, type Locale } from "@/config/site";
 import { faqUi } from "@/data/editorial-ui";
 import { serviceGuideSlugs } from "@/data/service-guides";
 import { getGuidesBySlugs } from "@/lib/content/adapter";
@@ -35,6 +36,7 @@ export async function ServicePage({ locale, service }: { locale: Locale; service
   const copy = serviceDetailCopy[service][locale];
   const sections = service === "living-support" ? null : (copy as ServiceDetailCopy);
   const ui = serviceUiCopy[locale];
+  const chats = chatChannels(locale);
   const image = serviceImages[service];
   const others = serviceOverviewCopy[locale].items.filter((item) => item.key !== service);
   const guides = hasGuides(locale) ? await getGuidesBySlugs(locale as GuideLocale, serviceGuideSlugs[service]) : [];
@@ -60,13 +62,18 @@ export async function ServicePage({ locale, service }: { locale: Locale; service
                 {copy.highlights.map((item) => <li key={item}>{item}</li>)}
               </ul>
               <div className="fi-service-hero__actions">
-                <AnalyticsLink className="fi-button" href={`/${locale}/contact`} event={{ name: "consultation_cta_click", locale, source: "service-page" }}>
-                  {ui.consultation}
-                  <ArrowIcon />
-                </AnalyticsLink>
-                <AnalyticsLink className="fi-button fi-button--outline" href={siteConfig.contact.line} target="_blank" rel="noreferrer" event={{ name: "contact_channel_click", locale, source: "service-page", channel: "line" }}>
-                  {ui.line}
-                </AnalyticsLink>
+                {/* LINE / WhatsApp first (Danny, 2026-12-10); Japanese pages pair LINE with the consultation page instead of WhatsApp. */}
+                {chats.filter((chat) => chat.main).map((chat, index) => (
+                  <AnalyticsLink className={index === 0 ? "fi-button" : "fi-button fi-button--outline"} href={chat.href} target="_blank" rel="noreferrer" key={chat.channel} event={{ name: "contact_channel_click", locale, source: "service-page", channel: chat.channel }}>
+                    {chat.label}
+                    {index === 0 ? <ArrowIcon /> : null}
+                  </AnalyticsLink>
+                ))}
+                {locale === "ja" ? (
+                  <AnalyticsLink className="fi-button fi-button--outline" href={`/${locale}/contact`} event={{ name: "consultation_cta_click", locale, source: "service-page" }}>
+                    {ui.consultation}
+                  </AnalyticsLink>
+                ) : null}
               </div>
             </div>
             <figure className="fi-service-hero__figure">

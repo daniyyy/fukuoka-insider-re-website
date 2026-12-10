@@ -114,8 +114,9 @@ type ContactCopy = {
   title: string;
   intro: string;
   routesTitle: string;
-  form: { title: string; body: string; cta: string; note: string; recommended: string };
-  line: { title: string; body: string; cta: string; whatsapp: string };
+  form: { title: string; body: string; cta: string; note: string };
+  /** LINE / WhatsApp: the first route (Danny, 2026-12-10). */
+  line: { title: string; body: string; recommended: string };
   direct: { title: string; body: string; phone: string; email: string };
   scan: string;
   prepareTitle: string;
@@ -131,8 +132,8 @@ export const contactCopy: Record<Locale, ContactCopy> = {
     title: "聯絡我們",
     intro: "可用中文、廣東話、日語或英語與我們聯絡。資料尚未備齊，也可以先聯絡我們。",
     routesTitle: "選擇聯絡方式",
-    form: { title: "房地產諮詢表", body: "適合說明物業與需求詳情。我們確認可以協助的範圍後，會再聯絡您；首次諮詢不必備齊文件。", cta: "填寫免費諮詢表", note: "會在新視窗開啟諮詢表。", recommended: "建議" },
-    line: { title: "LINE・WhatsApp", body: "適合簡單提問，或傳送照片與資料。", cta: "LINE 聯絡", whatsapp: "WhatsApp 聯絡" },
+    form: { title: "房地產諮詢表", body: "想一次寫清楚物業與需求詳情，可以填寫諮詢表。我們確認可以協助的範圍後，會再聯絡您；首次諮詢不必備齊文件。", cta: "填寫免費諮詢表", note: "會在新視窗開啟諮詢表。" },
+    line: { title: "LINE・WhatsApp", body: "最方便的聯絡方式。加我們為好友後直接傳訊息，簡單提問、傳送照片或資料都可以。", recommended: "建議" },
     direct: { title: "電話・Email", body: "直接與我們聯絡。", phone: "電話", email: "Email" },
     scan: "用手機掃描",
     prepareTitle: "聯絡時可以先告訴我們",
@@ -151,8 +152,8 @@ export const contactCopy: Record<Locale, ContactCopy> = {
     title: "お問い合わせ",
     intro: "中国語・広東語・日本語・英語でご相談いただけます。資料がすべて揃っていなくても、まずはご相談ください。",
     routesTitle: "ご連絡方法",
-    form: { title: "不動産の相談フォーム", body: "物件やご希望の詳細をお伝えいただく場合に最適です。対応できる範囲を確認のうえ、改めてご連絡します。初回から書類を揃える必要はありません。", cta: "無料相談フォームへ", note: "相談フォームは新しい画面で開きます。", recommended: "おすすめ" },
-    line: { title: "LINE・WhatsApp", body: "簡単なご質問や、写真・資料の送付に便利です。", cta: "LINEで相談", whatsapp: "WhatsAppで相談" },
+    form: { title: "不動産の相談フォーム", body: "物件やご希望の詳細をまとめてお伝えいただく場合は、相談フォームをご利用ください。対応できる範囲を確認のうえ、改めてご連絡します。初回から書類を揃える必要はありません。", cta: "無料相談フォームへ", note: "相談フォームは新しい画面で開きます。" },
+    line: { title: "LINE・WhatsApp", body: "いちばん手軽なご相談方法です。友だち追加のうえ、メッセージをお送りください。簡単なご質問や、写真・資料の送付にも便利です。", recommended: "おすすめ" },
     direct: { title: "電話・メール", body: "直接お問い合わせいただけます。", phone: "電話", email: "メール" },
     scan: "スマートフォンで読み取る",
     prepareTitle: "最初にお知らせいただきたいこと",
@@ -171,8 +172,8 @@ export const contactCopy: Record<Locale, ContactCopy> = {
     title: "Contact Us",
     intro: "Talk to us in Mandarin, Cantonese, Japanese, or English. You can contact us before you have all the details ready.",
     routesTitle: "Choose how to reach us",
-    form: { title: "Property enquiry form", body: "Best for sharing property and requirement details. We check what we can help with, then contact you. You do not need every document ready for a first consultation.", cta: "Free consultation form", note: "The form opens in a new tab.", recommended: "Recommended" },
-    line: { title: "LINE or WhatsApp", body: "Good for quick questions or sending photos and documents.", cta: "Chat on LINE", whatsapp: "Chat on WhatsApp" },
+    form: { title: "Property enquiry form", body: "If you would rather set out your property and requirements in one go, use the form. We check what we can help with, then contact you. You do not need every document ready for a first consultation.", cta: "Free consultation form", note: "The form opens in a new tab." },
+    line: { title: "WhatsApp or LINE", body: "The easiest way to reach us. Add us and send a message: quick questions, photos and documents are all welcome.", recommended: "Recommended" },
     direct: { title: "Phone and email", body: "Reach us directly.", phone: "Phone", email: "Email" },
     scan: "Scan with your phone",
     prepareTitle: "What to tell us first",

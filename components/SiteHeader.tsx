@@ -7,6 +7,7 @@ import { BrandLockup } from "@/components/BrandLockup";
 import { ArrowIcon } from "@/components/site/Icons";
 import { hasFaq, hasGuides, type Locale, siteConfig } from "@/config/site";
 import { serviceOverviewCopy } from "@/data/service-pages";
+import { chatChannels } from "@/lib/contact/chat-channels";
 
 const labels = {
   "zh-TW": {
@@ -91,6 +92,7 @@ export function SiteHeader({ locale, currentPath, localePaths, tone = "solid" }:
     [`/${locale}/about`, copy.about],
   ];
   const consultationHref = `/${locale}/contact`;
+  const chats = chatChannels(locale);
   const telephone = locale === "ja" ? siteConfig.contact.telephone : siteConfig.contact.telephoneInternational;
 
   useEffect(() => {
@@ -204,32 +206,41 @@ export function SiteHeader({ locale, currentPath, localePaths, tone = "solid" }:
               <Link className="fi-menu__aside" href="/en/guides" onClick={() => setOpen(false)}>{copy.otherGuides}<ArrowIcon /></Link>
             ) : null}
             <LanguageLinks currentPath={currentPath} locale={locale} localePaths={localePaths} label={copy.language} />
-            <AnalyticsLink
-              className="fi-button fi-button--light fi-menu__cta"
-              href={consultationHref}
-              event={{ name: "consultation_cta_click", locale, source: "mobile-menu" }}
-              onClick={() => setOpen(false)}
-            >
-              {copy.cta}
-            </AnalyticsLink>
+            {/* LINE / WhatsApp first (Danny, 2026-12-10); the consultation page and phone follow. */}
+            <div className="fi-menu__chats">
+              {chats.filter((chat) => chat.main).map((chat) => (
+                <AnalyticsLink
+                  className="fi-button fi-button--light"
+                  href={chat.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  key={chat.channel}
+                  event={{ name: "contact_channel_click", locale, source: "mobile-menu", channel: chat.channel }}
+                >
+                  {chat.label}
+                </AnalyticsLink>
+              ))}
+            </div>
             <div className="fi-menu__secondary">
+              {chats.filter((chat) => !chat.main).map((chat) => (
+                <AnalyticsLink
+                  className="fi-button fi-button--ghost-light"
+                  href={chat.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  key={chat.channel}
+                  event={{ name: "contact_channel_click", locale, source: "mobile-menu", channel: chat.channel }}
+                >
+                  {chat.name}
+                </AnalyticsLink>
+              ))}
               <AnalyticsLink
                 className="fi-button fi-button--ghost-light"
-                href={siteConfig.contact.line}
-                target="_blank"
-                rel="noreferrer"
-                event={{ name: "contact_channel_click", locale, source: "mobile-menu", channel: "line" }}
+                href={consultationHref}
+                event={{ name: "consultation_cta_click", locale, source: "mobile-menu" }}
+                onClick={() => setOpen(false)}
               >
-                {copy.line}
-              </AnalyticsLink>
-              <AnalyticsLink
-                className="fi-button fi-button--ghost-light"
-                href={siteConfig.contact.whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                event={{ name: "contact_channel_click", locale, source: "mobile-menu", channel: "whatsapp" }}
-              >
-                WhatsApp
+                {copy.cta}
               </AnalyticsLink>
               <a className="fi-button fi-button--ghost-light" href={siteConfig.contact.telephoneHref} aria-label={`${copy.call} ${telephone}`}>
                 {copy.call}

@@ -1,20 +1,29 @@
 import { AnalyticsLink } from "@/components/analytics/AnalyticsLink";
 import { ArrowIcon } from "@/components/site/Icons";
+import { QrCode } from "@/components/site/QrCode";
 import { siteConfig, type Locale } from "@/config/site";
+import { chatChannels, scanHint } from "@/lib/contact/chat-channels";
 
-const labels: Record<Locale, { cta: string; line: string; whatsapp: string; call: string }> = {
-  "zh-TW": { cta: "免費諮詢", line: "LINE 聯絡", whatsapp: "WhatsApp 聯絡", call: "致電" },
-  ja: { cta: "無料相談", line: "LINEで相談", whatsapp: "WhatsAppで相談", call: "電話で相談" },
-  en: { cta: "Free Consultation", line: "Chat on LINE", whatsapp: "Chat on WhatsApp", call: "Call us" },
+const labels: Record<Locale, { form: string; call: string }> = {
+  "zh-TW": { form: "填寫諮詢表", call: "致電" },
+  ja: { form: "相談フォーム", call: "電話で相談" },
+  en: { form: "Enquiry form", call: "Call us" },
 };
 
 type Source = "homepage-final" | "service-page" | "about-page" | "help-page" | "calculator";
 
-/** The closing conversion band shared by every page: one primary action; LINE, WhatsApp and phone as secondary routes. */
-export function ConsultBand({ locale, title, body, source, id = "consultation" }: { locale: Locale; title: string; body: string; source: Source; id?: string }) {
+/**
+ * The closing conversion band shared by every page (Danny, 2026-12-10): LINE and WhatsApp first.
+ * Phones and tablets get buttons that open the chat app; computers get QR codes to scan with a phone
+ * (the code is also a link, for visitors who use LINE or WhatsApp on the computer). The form and phone follow.
+ */
+export async function ConsultBand({ locale, title, body, source, id = "consultation" }: { locale: Locale; title: string; body: string; source: Source; id?: string }) {
   const t = labels[locale];
   const telephone = locale === "ja" ? siteConfig.contact.telephone : siteConfig.contact.telephoneInternational;
   const headingId = `${id}-title`;
+  const chats = chatChannels(locale);
+  const main = chats.filter((chat) => chat.main);
+  const minor = chats.filter((chat) => !chat.main);
   return (
     <section className="fi-consult fi-on-dark" id={id} aria-labelledby={headingId}>
       <div className="fi-shell fi-consult__grid">
@@ -23,19 +32,36 @@ export function ConsultBand({ locale, title, body, source, id = "consultation" }
           <p className="fi-lead">{body}</p>
         </div>
         <div className="fi-consult__actions">
-          <AnalyticsLink className="fi-button fi-button--light fi-consult__primary" href={`/${locale}/contact`} event={{ name: "consultation_cta_click", locale, source }}>
-            {t.cta}
-            <ArrowIcon />
-          </AnalyticsLink>
-          <AnalyticsLink className="fi-button fi-button--ghost-light" href={siteConfig.contact.line} target="_blank" rel="noreferrer" event={{ name: "contact_channel_click", locale, source, channel: "line" }}>
-            {t.line}
-          </AnalyticsLink>
-          <AnalyticsLink className="fi-button fi-button--ghost-light" href={siteConfig.contact.whatsapp} target="_blank" rel="noreferrer" event={{ name: "contact_channel_click", locale, source, channel: "whatsapp" }}>
-            {t.whatsapp}
-          </AnalyticsLink>
-          <a className="fi-button fi-button--ghost-light fi-consult__tel" href={siteConfig.contact.telephoneHref} aria-label={`${t.call} ${telephone}`}>
-            {telephone}
-          </a>
+          <div className="fi-consult__chats">
+            {main.map((chat) => (
+              <AnalyticsLink className="fi-button fi-button--light fi-consult__chat" href={chat.href} target="_blank" rel="noreferrer" key={chat.channel} event={{ name: "contact_channel_click", locale, source, channel: chat.channel }}>
+                {chat.label}
+                <ArrowIcon />
+              </AnalyticsLink>
+            ))}
+          </div>
+          <div className="fi-consult__qrs">
+            {await Promise.all(main.map(async (chat) => (
+              <AnalyticsLink className="fi-chat-qr fi-chat-qr--dark" href={chat.href} target="_blank" rel="noreferrer" key={chat.channel} event={{ name: "contact_channel_click", locale, source, channel: chat.channel }}>
+                <QrCode value={chat.href} label={`${chat.name} QR`} />
+                <span className="fi-chat-qr__name">{chat.name}</span>
+                <span className="fi-chat-qr__hint">{scanHint[locale]}</span>
+              </AnalyticsLink>
+            )))}
+          </div>
+          <div className="fi-consult__more">
+            {minor.map((chat) => (
+              <AnalyticsLink className="fi-button fi-button--ghost-light" href={chat.href} target="_blank" rel="noreferrer" key={chat.channel} event={{ name: "contact_channel_click", locale, source, channel: chat.channel }}>
+                {chat.name}
+              </AnalyticsLink>
+            ))}
+            <AnalyticsLink className="fi-button fi-button--ghost-light" href={siteConfig.contact.consultation} target="_blank" rel="noreferrer" event={{ name: "google_form_outbound", locale, source }}>
+              {t.form}
+            </AnalyticsLink>
+            <a className="fi-button fi-button--ghost-light fi-consult__tel" href={siteConfig.contact.telephoneHref} aria-label={`${t.call} ${telephone}`}>
+              {telephone}
+            </a>
+          </div>
         </div>
       </div>
     </section>

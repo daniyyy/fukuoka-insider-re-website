@@ -11,6 +11,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { asset, isLocale, siteConfig } from "@/config/site";
 import { contactCopy } from "@/data/static-pages";
+import { chatChannels } from "@/lib/contact/chat-channels";
 import { fixedPageMetadata } from "@/lib/seo/fixed-page";
 
 type PageProps = { params: Promise<{ locale: string }> };
@@ -28,6 +29,7 @@ export default async function ContactPage({ params }: PageProps) {
   const t = contactCopy[locale];
   const profile = siteConfig.company_profile;
   const telephone = locale === "ja" ? siteConfig.contact.telephone : siteConfig.contact.telephoneInternational;
+  const chats = chatChannels(locale);
 
   return (
     <div className="fi-page fi-contact">
@@ -40,39 +42,39 @@ export default async function ContactPage({ params }: PageProps) {
           <div className="fi-shell">
             <h2 className="fi-visually-hidden" id="routes-title">{t.routesTitle}</h2>
             <div className="fi-contact-routes__grid">
-              <article className="fi-route fi-route--primary fi-on-dark">
-                <span className="fi-route__badge">{t.form.recommended}</span>
-                <h3 className="fi-route__title">{t.form.title}</h3>
-                <p className="fi-route__body">{t.form.body}</p>
-                <div className="fi-route__action">
-                  <AnalyticsLink className="fi-button fi-button--light" href={siteConfig.contact.consultation} target="_blank" rel="noreferrer" event={{ name: "google_form_outbound", locale, source: "contact-page" }}>
-                    {t.form.cta}
-                    <ArrowIcon />
-                  </AnalyticsLink>
-                  <span className="fi-route__note">{t.form.note}</span>
+              <article className="fi-route fi-route--primary fi-route--chat fi-on-dark">
+                <span className="fi-route__badge">{t.line.recommended}</span>
+                <h3 className="fi-route__title">{t.line.title}</h3>
+                <p className="fi-route__body">{t.line.body}</p>
+                {/* Phones and tablets: buttons that open the app. Computers: QR codes to scan (each also a link). */}
+                <div className="fi-route__action fi-route__chats">
+                  {chats.map((chat) => (
+                    <AnalyticsLink className={chat.main ? "fi-button fi-button--light" : "fi-button fi-button--ghost-light"} href={chat.href} target="_blank" rel="noreferrer" key={chat.channel} event={{ name: "contact_channel_click", locale, source: "contact-page", channel: chat.channel }}>
+                      {chat.label}
+                      <ArrowIcon />
+                    </AnalyticsLink>
+                  ))}
                 </div>
-                <div className="fi-route__qr fi-route__qr--light">
-                  <QrCode value={siteConfig.contact.consultation} label={`${t.form.title} QR`} />
-                  <span>{t.scan}</span>
+                <div className="fi-route__qrs">
+                  {chats.map((chat) => (
+                    <AnalyticsLink className="fi-chat-qr fi-chat-qr--dark" href={chat.href} target="_blank" rel="noreferrer" key={chat.channel} event={{ name: "contact_channel_click", locale, source: "contact-page", channel: chat.channel }}>
+                      <QrCode value={chat.href} label={`${chat.name} QR`} />
+                      <span className="fi-chat-qr__name">{chat.name}</span>
+                      <span className="fi-chat-qr__hint">{t.scan}</span>
+                    </AnalyticsLink>
+                  ))}
                 </div>
               </article>
 
               <article className="fi-route">
-                <h3 className="fi-route__title">{t.line.title}</h3>
-                <p className="fi-route__body">{t.line.body}</p>
+                <h3 className="fi-route__title">{t.form.title}</h3>
+                <p className="fi-route__body">{t.form.body}</p>
                 <div className="fi-route__action">
-                  <AnalyticsLink className="fi-button fi-button--outline" href={siteConfig.contact.line} target="_blank" rel="noreferrer" event={{ name: "contact_channel_click", locale, source: "contact-page", channel: "line" }}>
-                    {t.line.cta}
+                  <AnalyticsLink className="fi-button fi-button--outline" href={siteConfig.contact.consultation} target="_blank" rel="noreferrer" event={{ name: "google_form_outbound", locale, source: "contact-page" }}>
+                    {t.form.cta}
                     <ArrowIcon />
                   </AnalyticsLink>
-                  <AnalyticsLink className="fi-button fi-button--outline" href={siteConfig.contact.whatsapp} target="_blank" rel="noreferrer" event={{ name: "contact_channel_click", locale, source: "contact-page", channel: "whatsapp" }}>
-                    {t.line.whatsapp}
-                    <ArrowIcon />
-                  </AnalyticsLink>
-                </div>
-                <div className="fi-route__qr">
-                  <QrCode value={siteConfig.contact.line} label="LINE QR" />
-                  <span>{t.scan}{locale === "en" ? " (LINE)" : "（LINE）"}</span>
+                  <span className="fi-route__note">{t.form.note}</span>
                 </div>
               </article>
 

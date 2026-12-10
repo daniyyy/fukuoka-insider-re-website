@@ -327,8 +327,9 @@ body {
 .fi-menu__aside { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; margin-top: 0.5rem; padding: 0 1rem; border: 1px solid rgb(var(--fi-on-dark-rgb) / 0.18); font-size: 0.875rem; color: var(--fi-on-dark-muted); }
 .fi-menu .fi-locale { padding: 1rem 0 0.5rem; border: 0; font-size: 0.9375rem; }
 .fi-menu .fi-locale a:first-child { justify-content: flex-start; }
-.fi-menu__cta { margin-top: 1rem; }
-.fi-menu__secondary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.625rem; margin-top: 0.625rem; }
+.fi-menu__chats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.625rem; margin-top: 1rem; }
+.fi-menu__chats .fi-button { padding: 0 0.75rem; letter-spacing: 0.02em; white-space: nowrap; }
+.fi-menu__secondary { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.625rem; margin-top: 0.625rem; }
 .fi-menu__secondary .fi-button { min-height: 3.125rem; padding: 0 0.75rem; font-size: 0.9375rem; }
 
 @media (min-width: 68.75rem) {
@@ -382,13 +383,33 @@ body {
 .fi-consult__grid { display: grid; gap: 2.5rem; }
 .fi-consult__copy { display: grid; gap: 1.25rem; }
 .fi-consult__copy .fi-lead { max-width: 34rem; }
-.fi-consult__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-.fi-consult__primary { grid-column: 1 / -1; justify-content: space-between; min-height: 4rem; font-size: 1.0625rem; }
-.fi-consult__actions .fi-button--ghost-light { padding: 0 0.75rem; font-size: 0.9375rem; letter-spacing: 0.02em; }
-.fi-consult__tel { grid-column: 1 / -1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fi-consult__actions { display: grid; gap: 0.75rem; }
+/* LINE / WhatsApp first (Danny, 2026-12-10): buttons on phones and tablets, QR codes on computers. */
+.fi-consult__chats { display: grid; gap: 0.75rem; }
+.fi-consult__chat { justify-content: space-between; min-height: 4rem; font-size: 1.0625rem; }
+.fi-consult__qrs { display: none; }
+.fi-consult__more { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.fi-consult__more .fi-button { flex: 1 1 9rem; padding: 0 0.75rem; font-size: 0.9375rem; letter-spacing: 0.02em; }
+.fi-consult__tel { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (min-width: 45rem) {
+  .fi-consult__chats { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
 @media (min-width: 68.75rem) {
   .fi-consult__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 5rem; align-items: center; }
+  .fi-consult__chats { display: none; }
+  .fi-consult__qrs { display: flex; gap: 1.5rem; margin-bottom: 0.75rem; }
 }
+
+/* A scannable QR that is also a link (computers only). */
+.fi-chat-qr { display: grid; justify-items: start; gap: 0.25rem; color: inherit; text-decoration: none; }
+.fi-chat-qr .fi-qr { width: 9.5rem; height: 9.5rem; margin-bottom: 0.625rem; padding: 0.75rem; background: #fff; border: 1px solid var(--fi-line); transition: transform 240ms var(--fi-ease), box-shadow 240ms var(--fi-ease); }
+.fi-chat-qr--dark .fi-qr { border-color: #fff; }
+.fi-chat-qr:hover .fi-qr { transform: translateY(-3px); box-shadow: 0 22px 36px -26px rgb(0 0 0 / 0.55); }
+.fi-chat-qr__name { font-family: var(--fi-font-serif); font-weight: 600; font-size: 1.125rem; line-height: 1.4; }
+.fi-chat-qr__hint { font-size: var(--fi-size-meta); color: var(--fi-slate); }
+.fi-chat-qr--dark .fi-chat-qr__hint { color: var(--fi-on-dark-muted); }
+.fi-chat-qr:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .fi-chat-qr .fi-qr { transition: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .fi-header--overlay.is-stuck { animation: none; }
@@ -425,6 +446,23 @@ html { scrollbar-color: var(--fi-line-strong) var(--fi-paper); accent-color: var
 .fi-motion .fi-frame:not(.fi-frame--hero):not(.is-in)::after { opacity: 0; inset: 0; }
 .fi-hakata { transition: clip-path 1600ms var(--fi-ease-out); }
 .fi-motion .fi-hakata:not(.is-in) { clip-path: inset(0 0 100% 0); }
+
+/* LINE / WhatsApp bar for phones and tablets (components/site/ChatBar.tsx, Danny 2026-12-10). */
+.fi-chatbar {
+  position: fixed; z-index: 40; left: 0; right: 0; bottom: 0;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.5rem;
+  padding: 0.625rem var(--fi-gutter) calc(0.625rem + env(safe-area-inset-bottom));
+  background: rgb(var(--fi-on-dark-rgb) / 0.97); border-top: 1px solid var(--fi-line);
+  box-shadow: 0 -12px 28px -22px rgb(var(--fi-ink-rgb) / 0.45);
+  transform: translateY(110%); visibility: hidden;
+  transition: transform 360ms var(--fi-ease-out), visibility 0s linear 360ms;
+}
+.fi-chatbar.is-visible { transform: none; visibility: visible; transition: transform 360ms var(--fi-ease-out), visibility 0s; }
+.fi-chatbar__button { min-height: 2.875rem; padding: 0 0.75rem; justify-content: center; font-size: 0.9375rem; letter-spacing: 0.02em; white-space: nowrap; }
+.fi-chatbar-on .fi-lang-suggest { bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+@media (min-width: 68.75rem) { .fi-chatbar { display: none; } .fi-chatbar-on .fi-lang-suggest { bottom: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .fi-chatbar, .fi-chatbar.is-visible { transition: none; } }
+@media print { .fi-chatbar { display: none; } }
 
 /* Browser-language suggestion (components/site/LanguageSuggest.tsx): floats above the page, never pushes content. */
 .fi-lang-suggest {
